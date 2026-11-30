@@ -20,6 +20,7 @@ updates:
 
   - package-ecosystem: "uv"
     directory: "/"
+    exclude-paths: ["awb"]
     schedule:
       interval: "monthly"
     cooldown:
