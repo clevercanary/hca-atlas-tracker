@@ -6,7 +6,7 @@ h5py==3.13.0
 idna==3.10
 natsort==8.4.0
 numpy==2.2.3
-packaging==24.2
+packaging==26.4
 pandas==2.2.3
 python-dateutil==2.9.0.post0
 pytz==2025.1
