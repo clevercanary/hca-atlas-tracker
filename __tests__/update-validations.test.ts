@@ -305,7 +305,7 @@ describe("updateValidations", () => {
       VALIDATION_VZ_PASSED,
     ]);
     const vzAfter = await getDbTestValidation(VALIDATION_ID_VZ);
-    expect(vzAfter?.resolved_at).not.toBeNull();
+    expect(vzAfter?.resolved_at).toBeInstanceOf(Date);
     expect(vzAfter?.updated_at).not.toEqual(vzBefore?.updated_at);
     const othersAfter = await getDbTestValidationsById([
       VALIDATION_ID_VX,
@@ -317,7 +317,7 @@ describe("updateValidations", () => {
   it("removes resolved_at when validation is no longer resolved", async () => {
     await resetTestValidations();
     const vyBefore = await getDbTestValidation(VALIDATION_ID_VY);
-    expect(vyBefore?.resolved_at).not.toBeNull();
+    expect(vyBefore?.resolved_at).toBeInstanceOf(Date);
     const othersBefore = await getDbTestValidationsById([
       VALIDATION_ID_VX,
       VALIDATION_ID_VZ,
