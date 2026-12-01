@@ -561,6 +561,7 @@ export function testApiRole(
     user = additionalParams?.usersByRole?.[role] ?? DEFAULT_USERS_BY_ROLE[role];
     testName = `${testNameBase} when ${method} requested by user with ${role} role`;
   }
+  // eslint-disable-next-line sonarjs/assertions-in-tests -- the caller's `callback` makes this test's assertions
   it(testName, async () => {
     const { req, res } = httpMocks.createMocks<NextApiRequest, NextApiResponse>(
       {

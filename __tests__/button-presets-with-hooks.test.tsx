@@ -131,6 +131,7 @@ describe("admin forms", () => {
     expectPrimaryContained(label);
   });
 
+  // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts through `expectPrimaryContained`
   it("RefreshForm renders both of its buttons as contained primary", () => {
     renderWithTheme(<RefreshForm />);
     expectPrimaryContained("Reload Status");
@@ -139,6 +140,7 @@ describe("admin forms", () => {
 });
 
 describe("FileArchivedStatus", () => {
+  // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts through `expectSecondaryOutlined`
   it("renders as outlined secondary", () => {
     mockUseEntity.mockReturnValue({
       pathParameter: PATH_PARAMETER,
@@ -196,6 +198,7 @@ describe("EntityValidationReport", () => {
 });
 
 describe("ViewComponentAtlasSourceDatasetsSelection", () => {
+  // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts through `expectSecondaryOutlined`
   it("renders Link source dataset as outlined secondary", () => {
     renderWithTheme(
       <ViewComponentAtlasSourceDatasetsSelection
@@ -210,6 +213,7 @@ describe("ViewComponentAtlasSourceDatasetsSelection", () => {
 });
 
 describe("ViewSourceStudies", () => {
+  // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts through `expectSecondaryOutlined`
   it("renders Add Source Study as outlined secondary", () => {
     renderWithTheme(
       <ViewSourceStudies
@@ -222,6 +226,7 @@ describe("ViewSourceStudies", () => {
 });
 
 describe("AtlasMetadataEntrySheetsView", () => {
+  // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts through `expectSecondaryOutlined`
   it("renders Sync Entry Sheets as outlined secondary", () => {
     renderWithTheme(
       <AtlasMetadataEntrySheetsView pathParameter={PATH_PARAMETER} />,

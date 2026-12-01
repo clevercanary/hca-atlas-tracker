@@ -115,7 +115,7 @@ describe(TEST_ROUTE, () => {
       USER_NONEXISTENT.email,
     );
     expect(res._getStatusCode()).toEqual(200);
-    expect(res._getJSONData().length).toEqual(0);
+    expect(res._getJSONData()).toHaveLength(0);
   });
 });
 

@@ -57,38 +57,51 @@ describe("useFetchActiveUser.isSettled", () => {
     mockUseQuery.mockReset();
   });
 
-  it("is false while auth status is PENDING (no user fetched yet)", () => {
-    mockUseAuth.mockReturnValue(authStateOf(AUTH_STATUS_PENDING, false));
-    mockUseQuery.mockReturnValue(queryResultOf(undefined, false));
+  it.each([
+    {
+      data: undefined,
+      isAuthenticated: false,
+      isSettled: false,
+      isSuccess: false,
+      name: "is false while auth status is PENDING (no user fetched yet)",
+      status: AUTH_STATUS_PENDING,
+    },
+    {
+      data: undefined,
+      isAuthenticated: false,
+      isSettled: true,
+      isSuccess: false,
+      name: "is true on an unauthenticated visit once auth settles (no fetch attempted)",
+      status: AUTH_STATUS_SETTLED,
+    },
+    {
+      data: undefined,
+      isAuthenticated: true,
+      isSettled: false,
+      isSuccess: false,
+      name: "is false when authenticated and the user query has not yet succeeded",
+      status: AUTH_STATUS_SETTLED,
+    },
+    {
+      data: USER,
+      isAuthenticated: true,
+      isSettled: true,
+      isSuccess: true,
+      name: "is true when authenticated and the user query has succeeded with data",
+      status: AUTH_STATUS_SETTLED,
+    },
+    {
+      data: undefined,
+      isAuthenticated: true,
+      isSettled: true,
+      isSuccess: true,
+      name: "is true on a succeeded query even when no user record was returned",
+      status: AUTH_STATUS_SETTLED,
+    },
+  ])("$name", ({ data, isAuthenticated, isSettled, isSuccess, status }) => {
+    mockUseAuth.mockReturnValue(authStateOf(status, isAuthenticated));
+    mockUseQuery.mockReturnValue(queryResultOf(data, isSuccess));
     const { result } = renderHook(() => useFetchActiveUser());
-    expect(result.current).toEqual({ isSettled: false, user: undefined });
-  });
-
-  it("is true on an unauthenticated visit once auth settles (no fetch attempted)", () => {
-    mockUseAuth.mockReturnValue(authStateOf(AUTH_STATUS_SETTLED, false));
-    mockUseQuery.mockReturnValue(queryResultOf(undefined, false));
-    const { result } = renderHook(() => useFetchActiveUser());
-    expect(result.current).toEqual({ isSettled: true, user: undefined });
-  });
-
-  it("is false when authenticated and the user query has not yet succeeded", () => {
-    mockUseAuth.mockReturnValue(authStateOf(AUTH_STATUS_SETTLED, true));
-    mockUseQuery.mockReturnValue(queryResultOf(undefined, false));
-    const { result } = renderHook(() => useFetchActiveUser());
-    expect(result.current).toEqual({ isSettled: false, user: undefined });
-  });
-
-  it("is true when authenticated and the user query has succeeded with data", () => {
-    mockUseAuth.mockReturnValue(authStateOf(AUTH_STATUS_SETTLED, true));
-    mockUseQuery.mockReturnValue(queryResultOf(USER, true));
-    const { result } = renderHook(() => useFetchActiveUser());
-    expect(result.current).toEqual({ isSettled: true, user: USER });
-  });
-
-  it("is true on a succeeded query even when no user record was returned", () => {
-    mockUseAuth.mockReturnValue(authStateOf(AUTH_STATUS_SETTLED, true));
-    mockUseQuery.mockReturnValue(queryResultOf(undefined, true));
-    const { result } = renderHook(() => useFetchActiveUser());
-    expect(result.current).toEqual({ isSettled: true, user: undefined });
+    expect(result.current).toEqual({ isSettled, user: data });
   });
 });

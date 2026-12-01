@@ -8,7 +8,7 @@ HCA Atlas Tracker is a Next.js application for tracking Human Cell Atlas (HCA) a
 
 ## Required Environment
 
-- **Node.js**: `20.10.0` (specified in package.json engines)
+- **Node.js**: `22.13.0` (specified in package.json engines and `.nvmrc`)
 - **Database**: PostgreSQL with schema `hat`
 - **Python**: `3.12.4` (for CELLxGENE metadata scripts in `catalog/build/`)
 - **uv**: for `npm run test:diff-coverage`, which runs diff-cover as pinned in `pyproject.toml` and `uv.lock`

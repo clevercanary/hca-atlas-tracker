@@ -624,8 +624,8 @@ describe(`${TEST_ROUTE} (PUT)`, () => {
     expect(studyFromDb.study_info.publication).toEqual(
       PUBLICATION_PREPRINT_NO_JOURNAL,
     );
-    expect(studyFromDb.study_info.hcaProjectId).toEqual(null);
-    expect(studyFromDb.study_info.cellxgeneCollectionId).toEqual(null);
+    expect(studyFromDb.study_info.hcaProjectId).toBeNull();
+    expect(studyFromDb.study_info.cellxgeneCollectionId).toBeNull();
     expectSourceStudyToMatch(studyFromDb, updatedStudy);
 
     const validationsAfter = await getValidationsByEntityId(
@@ -1406,8 +1406,8 @@ function expectDbSourceStudyToMatchUnpublishedEdit(
   studyFromDb: HCAAtlasTrackerDBSourceStudy,
   editData: UnpublishedSourceStudyEditData,
 ): void {
-  expect(studyFromDb.doi).toEqual(null);
-  expect(studyFromDb.study_info.publication).toEqual(null);
+  expect(studyFromDb.doi).toBeNull();
+  expect(studyFromDb.study_info.publication).toBeNull();
   expect(studyFromDb.study_info.doiStatus).toEqual(DOI_STATUS.NA);
 
   const { unpublishedInfo } = studyFromDb.study_info;

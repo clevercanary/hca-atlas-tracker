@@ -79,7 +79,7 @@ describe("getCellxGeneIdByDoi", () => {
     jest.setSystemTime(jest.now() + 7200000);
     [getCollectionsBlock, resolveGetCollections] = promiseWithResolvers<void>();
     const value = getCellxGeneIdByDoi([DOI_NORMAL2]).unwrapRefresh(undefined);
-    expect(value).toEqual(null);
+    expect(value).toBeNull();
     await delay();
     expect(getCellxGeneCollections).toHaveBeenCalledTimes(1);
   });
@@ -87,14 +87,14 @@ describe("getCellxGeneIdByDoi", () => {
   it("Returns null for project not in initial catalog and starts refresh when catalog is more than 4 hours out of date", async () => {
     jest.setSystemTime(jest.now() + 7200001);
     const value = getCellxGeneIdByDoi([DOI_NORMAL2]).unwrapRefresh(undefined);
-    expect(value).toEqual(null);
+    expect(value).toBeNull();
     await delay();
     expect(getCellxGeneCollections).toHaveBeenCalledTimes(2);
   });
 
   it("Returns null for project not in initial catalog and does not start new refresh while catalog is refreshing", async () => {
     const value = getCellxGeneIdByDoi([DOI_NORMAL2]).unwrapRefresh(undefined);
-    expect(value).toEqual(null);
+    expect(value).toBeNull();
     await delay();
     expect(getCellxGeneCollections).toHaveBeenCalledTimes(2);
   });

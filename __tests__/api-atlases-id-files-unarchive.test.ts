@@ -229,6 +229,7 @@ describe(`${TEST_ROUTE}`, () => {
     ).toEqual(400);
   });
 
+  // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts through `expectFilesArchiveStatusResponse` and `expectFilesToHaveArchiveStatus`
   it("changes nothing when PATCH requested with already non-archived file", async () => {
     const INPUT_DATA: FilesSetIsArchivedData = {
       fileIds: [SOURCE_DATASET_ATLAS_LINKED_A_FOO.file.id],
@@ -278,6 +279,7 @@ describe(`${TEST_ROUTE}`, () => {
     ).toEqual(400);
   });
 
+  // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts through `expectFilesArchiveStatusResponse` and `expectFilesToHaveArchiveStatus`
   it("unarchives source dataset file when PATCH requested by user with INTEGRATION_LEAD role for the atlas", async () => {
     const INPUT_DATA = UNARCHIVE_DATA_SOURCE_DATASET_ARCHIVED_FOO;
     const res = await doUnarchiveRequest(
@@ -295,6 +297,7 @@ describe(`${TEST_ROUTE}`, () => {
     );
   });
 
+  // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts through `expectFilesArchiveStatusResponse` and `expectFilesToHaveArchiveStatus`
   it("unarchives source dataset file when PATCH requested by user with CONTENT_ADMIN role", async () => {
     const INPUT_DATA: FilesSetIsArchivedData = {
       fileIds: [SOURCE_DATASET_ARCHIVED_FOOBAR.file.id],
@@ -314,6 +317,7 @@ describe(`${TEST_ROUTE}`, () => {
     );
   });
 
+  // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts through `expectFilesArchiveStatusResponse` and `expectFilesToHaveArchiveStatus`
   it("unarchives component atlas file when PATCH requested by user with CONTENT_ADMIN role", async () => {
     const INPUT_DATA = UNARCHIVE_DATA_COMPONENT_ATLAS_ARCHIVED_FOO;
     const res = await doUnarchiveRequest(
@@ -331,6 +335,7 @@ describe(`${TEST_ROUTE}`, () => {
     );
   });
 
+  // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts through `expectFilesArchiveStatusResponse` and `expectFilesToHaveArchiveStatus`
   it("unarchives multiple source dataset and component atlas files when PATCH requested by user with CONTENT_ADMIN role", async () => {
     const INPUT_DATA: FilesSetIsArchivedData = {
       fileIds: [
@@ -355,6 +360,7 @@ describe(`${TEST_ROUTE}`, () => {
     );
   });
 
+  // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts through `expectFilesArchiveStatusResponse` and `expectFilesToHaveArchiveStatus`
   it("unarchives only the archived files when PATCH requested with a mix of archived and non-archived files, and changes nothing when repeated", async () => {
     // Unarchived by an earlier test.
     const nonArchivedFileId = SOURCE_DATASET_ARCHIVED_FOO.file.id;

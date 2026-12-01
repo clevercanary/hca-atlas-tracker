@@ -87,7 +87,7 @@ describe("getProjectIdByDoi", () => {
     [getAllProjectsBlock, resolveGetAllProjectsBlock] =
       promiseWithResolvers<void>();
     const value = getProjectIdByDoi([DOI_NORMAL2]).unwrapRefresh(undefined);
-    expect(value).toEqual(null);
+    expect(value).toBeNull();
     await delay();
     expect(getAllProjects).toHaveBeenCalledTimes(1);
   });
@@ -96,7 +96,7 @@ describe("getProjectIdByDoi", () => {
     jest.setSystemTime(jest.now() + 7200000);
     getLatestCatalog.mockResolvedValue(HCA_CATALOG_TEST2);
     const value = getProjectIdByDoi([DOI_NORMAL2]).unwrapRefresh(undefined);
-    expect(value).toEqual(null);
+    expect(value).toBeNull();
     await delay();
     expect(getAllProjects).toHaveBeenCalledTimes(1);
   });
@@ -104,14 +104,14 @@ describe("getProjectIdByDoi", () => {
   it("Returns null for project not in initial catalog and starts refresh when catalog has updated and 4 hours have passed", async () => {
     jest.setSystemTime(jest.now() + 7200001);
     const value = getProjectIdByDoi([DOI_NORMAL2]).unwrapRefresh(undefined);
-    expect(value).toEqual(null);
+    expect(value).toBeNull();
     await delay();
     expect(getAllProjects).toHaveBeenCalledTimes(2);
   });
 
   it("Returns null for project not in initial catalog and does not start new refresh while catalog is refreshing", async () => {
     const value = getProjectIdByDoi([DOI_NORMAL2]).unwrapRefresh(undefined);
-    expect(value).toEqual(null);
+    expect(value).toBeNull();
     await delay();
     expect(getAllProjects).toHaveBeenCalledTimes(2);
   });
