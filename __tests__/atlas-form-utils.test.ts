@@ -96,7 +96,7 @@ describe("renderCellxGeneCollectionHelperText", () => {
   });
 
   it("returns undefined when there is no atlas", () => {
-    expect(renderCellxGeneCollectionHelperText(undefined)).toBeUndefined();
+    expect(renderCellxGeneCollectionHelperText()).toBeUndefined();
   });
 });
 
@@ -110,7 +110,7 @@ describe("renderDOIHelperText", () => {
   });
 
   it("returns an empty string when there is no atlas", () => {
-    expect(renderDOIHelperText(undefined)).toBe("");
+    expect(renderDOIHelperText()).toBe("");
   });
 });
 
@@ -128,6 +128,6 @@ describe("renderMetadataSpecificationHelperText", () => {
   });
 
   it("returns undefined when there is no atlas", () => {
-    expect(renderMetadataSpecificationHelperText(undefined)).toBeUndefined();
+    expect(renderMetadataSpecificationHelperText()).toBeUndefined();
   });
 });

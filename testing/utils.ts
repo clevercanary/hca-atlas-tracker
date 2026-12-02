@@ -1240,7 +1240,6 @@ export function expectIsDefined<T>(value: T | undefined): value is T {
 }
 
 export function expectIsInstanceOf<
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Required to work with InstanceType
   T extends abstract new (...args: any[]) => any,
 >(value: unknown, checkClass: T): value is InstanceType<T> {
   expect(value).toBeInstanceOf(checkClass);

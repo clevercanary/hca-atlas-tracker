@@ -129,9 +129,25 @@ const config = [
     },
   },
   {
-    files: ["**/__tests__/**", "**/*.test.{ts,tsx}"],
+    // Test code. Type information lets sonarjs rules follow calls into
+    // imported helpers, so `sonarjs/assertions-in-tests` sees the assertions
+    // in `expect*` helpers; production code is linted without it. With type
+    // information, `sonarjs/sql-queries` does not report SQL built from
+    // template strings here, so test SQL is not checked by it.
+    files: [
+      "**/__tests__/**/*.{ts,tsx}",
+      "**/*.test.{ts,tsx}",
+      "testing/**/*.{ts,tsx}",
+    ],
+    languageOptions: {
+      parserOptions: { projectService: true, tsconfigRootDir: __dirname },
+    },
     rules: {
       "@typescript-eslint/no-explicit-any": "off",
+      // Tests sort string IDs and keys to compare arrays regardless of order,
+      // where the default code-unit order is correct. A numeric `.sort()`
+      // without a comparator is not flagged here either.
+      "sonarjs/no-alphabetical-sort": "off",
       "sonarjs/no-duplicate-string": "off",
     },
   },

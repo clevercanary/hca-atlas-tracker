@@ -115,8 +115,7 @@ function expectInitialValidationsToExist(
     let expectedValidationCount = 3;
     if (hasAvailableHcaId(testStudy)) {
       expectedValidationCount += 2;
-      if ("doi" in testStudy && testStudy.doi !== null)
-        expectedValidationCount++;
+      if ("doi" in testStudy) expectedValidationCount++;
     }
     if (hasCellxGeneId(testStudy)) {
       expectedValidationCount += 1;
@@ -137,10 +136,7 @@ function hasAvailableHcaId(testStudy: TestSourceStudy): boolean {
   let testProject: ProjectsResponse | null;
   let hasId: boolean;
   if ("doi" in testStudy && testStudy.hcaProjectId === undefined) {
-    testProject =
-      testStudy.doi === null
-        ? null
-        : (TEST_HCA_PROJECTS_BY_DOI.get(testStudy.doi) ?? null);
+    testProject = TEST_HCA_PROJECTS_BY_DOI.get(testStudy.doi) ?? null;
     hasId = testProject !== null;
   } else {
     const id = testStudy.hcaProjectId;
@@ -161,7 +157,6 @@ function hasAvailableHcaId(testStudy: TestSourceStudy): boolean {
 
 function hasCellxGeneId(testStudy: TestSourceStudy): boolean {
   return "doi" in testStudy && testStudy.cellxgeneCollectionId === undefined
-    ? testStudy.doi !== null &&
-        TEST_CELLXGENE_COLLECTIONS_BY_DOI.has(testStudy.doi)
+    ? TEST_CELLXGENE_COLLECTIONS_BY_DOI.has(testStudy.doi)
     : testStudy.cellxgeneCollectionId !== null;
 }

@@ -56,7 +56,7 @@ describe("parseS3AtlasVersion", () => {
     ])(
       "parses version from %s -> generation %i, revision %i",
       (key, expectedGen, expectedRev) => {
-        const match = key.match(/-v([0-9.-]+)\/?$/);
+        const match = /-v([0-9.-]+)\/?$/.exec(key);
         expect(match).not.toBeNull();
         const raw = match ? match[1] : "";
         expect(parseS3AtlasVersion(raw)).toEqual({
