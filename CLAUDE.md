@@ -67,6 +67,12 @@ npm run lint                 # Run ESLint
 npm run check-format         # Check Prettier formatting (does not modify files)
 ```
 
+### Data Dictionary
+
+The data dictionary is `core_data_dictionary.json` from the `hca-metadata-schema`
+npm package. Update it by bumping that dependency; below 1.0, a minor version
+bump is a breaking change to the dictionary format.
+
 ## Architecture Documentation
 
 **Important:** This repository includes detailed architecture documentation in the `docs/` directory:
