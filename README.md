@@ -68,4 +68,4 @@ Each floor is the measured coverage, rounded down, minus 1. To raise the floors,
 
 ### Saved CELLxGENE file info
 
-The CELLxGENE file info at `catalog/output/cellxgene-info.json`, used by the "Ingest Tier 1 metadata" validation, was previously generated from CELLxGENE dataset files by scripts in this repository, but is no longer maintained; it and the validation are now kept only for historical reasons.
+The CELLxGENE file info at `catalog/output/cellxgene-info.json`, used by the "Ingest Tier 1 metadata" validation, was previously generated from CELLxGENE dataset files by scripts in this repository, but is no longer maintained. For simplicity, the validation is currently retained and will continue to generate tasks, but will reflect the likely-outdated information from `cellxgene-info.json`.
