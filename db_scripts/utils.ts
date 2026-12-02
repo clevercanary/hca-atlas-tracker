@@ -4,7 +4,6 @@
  * @returns boolean to use for test data, corresponding to the provided probability.
  */
 export function randomTestProbabilityPasses(probability: number): boolean {
-  // eslint-disable-next-line sonarjs/pseudo-random -- Used only for persistent test data.
   return Math.random() < probability;
 }
 
@@ -15,6 +14,5 @@ export function randomTestProbabilityPasses(probability: number): boolean {
  * @returns random integer for test data.
  */
 export function randomTestValueInRange(min: number, max: number): number {
-  // eslint-disable-next-line sonarjs/pseudo-random -- Used only for persistent test data.
   return min + Math.floor(Math.random() * (max - min + 1));
 }

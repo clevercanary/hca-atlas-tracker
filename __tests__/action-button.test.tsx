@@ -1,3 +1,4 @@
+import "@testing-library/jest-dom";
 import { render, screen } from "@testing-library/react";
 
 jest.mock("@/app/hooks/useFormManager/useFormManager", () => ({
@@ -30,7 +31,7 @@ describe("ActionButton", () => {
   it("renders the action when the user can edit (admin entry point)", () => {
     mockCanEdit(true);
     render(<ActionButton>Add User</ActionButton>);
-    expect(screen.queryByText("Add User")).not.toBeNull();
+    expect(screen.getByText("Add User")).toBeInTheDocument();
   });
 
   it("renders nothing when the user cannot edit (non-admin)", () => {

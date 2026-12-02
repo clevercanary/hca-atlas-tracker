@@ -90,7 +90,7 @@ async function testSuccessfulResponse(user?: TestUser): Promise<void> {
   const res = await doCellxGeneIdsTest(user);
   expect(res._getStatusCode()).toEqual(200);
   const ids: string[] = res._getJSONData();
-  expect(ids.length).toEqual(expectedIds.length);
+  expect(ids).toHaveLength(expectedIds.length);
   expect(ids).toEqual(expect.arrayContaining(expectedIds));
 }
 

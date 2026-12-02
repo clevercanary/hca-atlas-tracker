@@ -69,7 +69,7 @@ describe("submitDatasetValidationJob", () => {
     expect(jobId).toBe("job-abc-123");
 
     const calls = batchMock.commandCalls(SubmitJobCommand);
-    expect(calls.length).toBe(1);
+    expect(calls).toHaveLength(1);
     const input = calls[0].args[0].input as SubmitJobCommandInput;
     expect(input.jobQueue).toBe(JOB_QUEUE);
     expect(input.jobDefinition).toBe(JOB_DEFINITION);
@@ -136,7 +136,7 @@ describe("submitDatasetValidationJob", () => {
 
     expect(jobId).toBe("job-no-bucket");
     const calls = batchMock.commandCalls(SubmitJobCommand);
-    expect(calls.length).toBe(1);
+    expect(calls).toHaveLength(1);
     const input = calls[0].args[0].input as SubmitJobCommandInput;
     const env = (input.containerOverrides?.environment ?? []) as Array<{
       name: string;
@@ -186,7 +186,7 @@ describe("submitDatasetValidationJob", () => {
         expect.anything(),
       );
       const calls = batchMock.commandCalls(SubmitJobCommand);
-      expect(calls.length).toBe(1);
+      expect(calls).toHaveLength(1);
       const input = calls[0].args[0].input as SubmitJobCommandInput;
       const env = (input.containerOverrides?.environment ?? []) as Array<{
         name: string;

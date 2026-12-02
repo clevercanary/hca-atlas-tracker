@@ -63,6 +63,7 @@ describe("landing header announcements", () => {
     expect(screen.queryByText(BANNER_TEXT)).not.toBeInTheDocument();
   });
 
+  // eslint-disable-next-line sonarjs/assertions-in-tests -- `waitForElementToBeRemoved` fails the test if the banner is not removed
   it("dismisses the banner when the close button is clicked", async () => {
     mockGet.mockReturnValue("true");
     render(renderLandingAnnouncements());

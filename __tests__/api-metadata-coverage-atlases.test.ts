@@ -348,7 +348,7 @@ describe(TEST_ROUTE, () => {
       filledSlots: 6,
       totalSlots: 8,
     });
-    expect(atlas.total).toEqual((2 / 3 + 10 / 15 + 6 / 8) / 3);
+    expect(atlas.total).toBeCloseTo((2 / 3 + 10 / 15 + 6 / 8) / 3, 10);
   });
 
   it("includes recommended fields when requested", async () => {
@@ -405,7 +405,7 @@ describe(TEST_ROUTE, () => {
       filledSlots: 6,
       totalSlots: 8,
     });
-    expect(atlas.total).toEqual((1 + 15 / 20 + 6 / 8) / 3);
+    expect(atlas.total).toBeCloseTo((1 + 15 / 20 + 6 / 8) / 3, 10);
   });
 
   it("returns empty classes and zero total for atlases with no files of the requested source", async () => {
@@ -451,7 +451,7 @@ describe(TEST_ROUTE, () => {
       filledSlots: 4,
       totalSlots: 6,
     });
-    expect(atlas.total).toEqual((4 / 6 + 8 / 11 + 4 / 6) / 3);
+    expect(atlas.total).toBeCloseTo((4 / 6 + 8 / 11 + 4 / 6) / 3, 10);
   });
 
   it("aggregates integrated object coverage across files linked via non-latest versions", async () => {
@@ -483,7 +483,7 @@ describe(TEST_ROUTE, () => {
       filledSlots: 5,
       totalSlots: 7,
     });
-    expect(atlas.total).toEqual((2 / 4 + 13 / 18 + 5 / 7) / 3);
+    expect(atlas.total).toBeCloseTo((2 / 4 + 13 / 18 + 5 / 7) / 3, 10);
   });
 });
 
