@@ -26,7 +26,7 @@ updates:
     open-pull-requests-limit: 100
 
   - package-ecosystem: "pip"
-    directories: ["/awb", "/catalog/build"]
+    directories: ["/awb"]
     schedule:
       interval: "monthly"
     cooldown:

@@ -16,7 +16,6 @@ build
 node_modules
 
 # script output
-/catalog/temporary
 /catalog/output
 
 # editors
