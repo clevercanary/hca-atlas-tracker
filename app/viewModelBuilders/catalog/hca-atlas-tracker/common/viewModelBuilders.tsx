@@ -36,7 +36,6 @@ import { getRouteURL } from "@/app/common/utils";
 import * as C from "@/app/components";
 import { withBackOrigin } from "@/app/components/Layout/components/Detail/components/DetailViewHero/components/BackButton/utils";
 import { CAPIngestStatusCell } from "@/app/components/Table/components/TableCell/components/CAPIngestStatusCell/capIngestStatusCell";
-import { ICON_STATUS } from "@/app/components/Table/components/TableCell/components/IconStatusBadge/iconStatusBadge";
 import { getPartialCellContext } from "@/app/components/Table/components/utils";
 import { ROUTE } from "@/app/routes/constants";
 import {
@@ -45,7 +44,6 @@ import {
 } from "@/app/utils/date-fns";
 import { type AtlasIntegratedObject } from "@/app/views/ComponentAtlasesView/entities";
 import { LABEL } from "@databiosphere/findable-ui/lib/apis/azul/common/entities";
-import { STATUS_BADGE_COLOR } from "@databiosphere/findable-ui/lib/components/common/StatusBadge/statusBadge";
 import { ANCHOR_TARGET } from "@databiosphere/findable-ui/lib/components/Links/common/entities";
 import { type LinkProps } from "@databiosphere/findable-ui/lib/components/Links/components/Link/link";
 import { COLUMN_DEF } from "@databiosphere/findable-ui/lib/components/Table/common/columnDef";
@@ -53,6 +51,8 @@ import {
   type ColumnConfig,
   type ViewContext,
 } from "@databiosphere/findable-ui/lib/config/entities";
+import { ICON_STATUS_CHIP_PROPS } from "@databiosphere/findable-ui/lib/contracts/cc/IconStatusChip/constants";
+import { STATUS_CHIP_PROPS } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/constants";
 import { BUTTON_PRESETS } from "@databiosphere/findable-ui/lib/contracts/mui/Button/presets";
 import { formatFileSize } from "@databiosphere/findable-ui/lib/utils/formatFileSize";
 import { type LinkProps as MLinkProps } from "@mui/material";
@@ -711,23 +711,26 @@ export function getSourceStudyHcaDataRepositoryLabel(
 }
 
 /**
- * Build props for the HCA Data Repository IconStatusBadge component.
+ * Build props for the HCA Data Repository IconStatusChip component.
  * @param sourceStudy - Source study entity.
- * @returns Props to be used for the IconStatusBadge component.
+ * @returns Props to be used for the IconStatusChip component.
  */
 export const buildSourceStudyHcaDataRepositoryStatus = (
   sourceStudy: HCAAtlasTrackerSourceStudy,
-): ComponentProps<typeof C.IconStatusBadge> => {
+): ComponentProps<typeof C.IconStatusChip> => {
   const label = getSourceStudyHcaDataRepositoryLabel(sourceStudy);
   switch (label) {
     case STATUS_LABEL.FASTQS:
-      return { label, status: ICON_STATUS.DONE };
+      return { label, status: ICON_STATUS_CHIP_PROPS.STATUS.DONE };
     case STATUS_LABEL.FASTQS_BLOCKED:
-      return { label, status: ICON_STATUS.BLOCKED };
+      return { label, status: ICON_STATUS_CHIP_PROPS.STATUS.BLOCKED };
     case STATUS_LABEL.NEEDS_FASTQS:
-      return { label, status: ICON_STATUS.PARTIALLY_COMPLETE };
+      return {
+        label,
+        status: ICON_STATUS_CHIP_PROPS.STATUS.PARTIALLY_COMPLETE,
+      };
     default:
-      return { label, status: ICON_STATUS.REQUIRED };
+      return { label, status: ICON_STATUS_CHIP_PROPS.STATUS.REQUIRED };
   }
 };
 
@@ -843,8 +846,8 @@ export const buildSourceStudyCount = (
  */
 export const buildStatus = (
   atlas: HCAAtlasTrackerListAtlas,
-): ComponentProps<typeof C.StatusBadge> => {
-  return getAtlasStatusBadgeProps(atlas.status);
+): ComponentProps<typeof C.StatusChip> => {
+  return getAtlasStatusChipProps(atlas.status);
 };
 
 /**
@@ -1036,37 +1039,37 @@ export const buildTaskRelatedEntityUrl = (
 };
 
 /**
- * Build props for the StatusBadge component.
+ * Build props for the StatusChip component.
  * @param task - Task entity.
- * @returns Props to be used for the StatusBadge component.
+ * @returns Props to be used for the StatusChip component.
  */
 export const buildTaskStatus = (
   task: HCAAtlasTrackerListValidationRecord,
-): ComponentProps<typeof C.StatusBadge> => {
+): ComponentProps<typeof C.StatusChip> => {
   switch (task.taskStatus) {
     case TASK_STATUS.BLOCKED:
       return {
-        color: STATUS_BADGE_COLOR.WARNING,
+        color: STATUS_CHIP_PROPS.COLOR.WARNING,
         label: "Blocked",
       };
     case TASK_STATUS.DONE:
       return {
-        color: STATUS_BADGE_COLOR.SUCCESS,
+        color: STATUS_CHIP_PROPS.COLOR.SUCCESS,
         label: "Complete",
       };
     case TASK_STATUS.IN_PROGRESS:
       return {
-        color: STATUS_BADGE_COLOR.WARNING,
+        color: STATUS_CHIP_PROPS.COLOR.WARNING,
         label: "In progress",
       };
     case TASK_STATUS.TODO:
       return {
-        color: STATUS_BADGE_COLOR.INFO,
+        color: STATUS_CHIP_PROPS.COLOR.INFO,
         label: "To do",
       };
     default:
       return {
-        color: STATUS_BADGE_COLOR.DEFAULT,
+        color: STATUS_CHIP_PROPS.COLOR.DEFAULT,
         label: "Unspecified",
       };
   }
@@ -1225,46 +1228,46 @@ export const buildValidationType = (
 };
 
 /**
- * Get props for the publish status badge component for the given published-at value.
+ * Get props for the publish status chip component for the given published-at value.
  * @param publishedAt - Atlas published-at value.
- * @returns status badge props.
+ * @returns status chip props.
  */
-export function getAtlasPublishStatusBadgeProps(
+export function getAtlasPublishStatusChipProps(
   publishedAt: string | null,
-): ComponentProps<typeof C.StatusBadge> {
+): ComponentProps<typeof C.StatusChip> {
   return publishedAt === null
     ? {
-        color: STATUS_BADGE_COLOR.INFO,
+        color: STATUS_CHIP_PROPS.COLOR.INFO,
         label: "Draft",
       }
     : {
-        color: STATUS_BADGE_COLOR.SUCCESS,
+        color: STATUS_CHIP_PROPS.COLOR.SUCCESS,
         label: "Published",
       };
 }
 
 /**
- * Get props for the status badge component for the given atlas status.
+ * Get props for the status chip component for the given atlas status.
  * @param status - Atlas status.
- * @returns status badge props.
+ * @returns status chip props.
  */
-export function getAtlasStatusBadgeProps(
+export function getAtlasStatusChipProps(
   status: ATLAS_STATUS,
-): ComponentProps<typeof C.StatusBadge> {
+): ComponentProps<typeof C.StatusChip> {
   switch (status) {
     case ATLAS_STATUS.OC_ENDORSED:
       return {
-        color: STATUS_BADGE_COLOR.SUCCESS,
+        color: STATUS_CHIP_PROPS.COLOR.SUCCESS,
         label: "OC endorsed",
       };
     case ATLAS_STATUS.IN_PROGRESS:
       return {
-        color: STATUS_BADGE_COLOR.WARNING,
+        color: STATUS_CHIP_PROPS.COLOR.WARNING,
         label: "In progress",
       };
     default:
       return {
-        color: STATUS_BADGE_COLOR.DEFAULT,
+        color: STATUS_CHIP_PROPS.COLOR.DEFAULT,
         label: "Unspecified",
       };
   }

@@ -1,9 +1,12 @@
-import { ChipCell } from "@databiosphere/findable-ui/lib/components/Table/components/TableCell/components/ChipCell/chipCell";
+import { AppStatusChip } from "@/app/components/common/AppStatusChip/appStatusChip";
 import { Tooltip } from "@mui/material";
 import { type JSX } from "react";
-import { CAP_INGEST_STATUS_TOOLTIP } from "./constants";
+import {
+  CAP_INGEST_STATUS_COLOR,
+  CAP_INGEST_STATUS_LABEL,
+  CAP_INGEST_STATUS_TOOLTIP,
+} from "./constants";
 import { type Props } from "./entities";
-import { buildCAPIngestStatus } from "./utils";
 
 export const CAPIngestStatusCell = ({ row }: Props): JSX.Element | null => {
   const status = row.original.capIngestStatus;
@@ -11,7 +14,10 @@ export const CAPIngestStatusCell = ({ row }: Props): JSX.Element | null => {
   return (
     <Tooltip title={tooltip}>
       <span>
-        <ChipCell {...buildCAPIngestStatus({ row })} />
+        <AppStatusChip
+          color={CAP_INGEST_STATUS_COLOR[status]}
+          label={CAP_INGEST_STATUS_LABEL[status]}
+        />
       </span>
     </Tooltip>
   );

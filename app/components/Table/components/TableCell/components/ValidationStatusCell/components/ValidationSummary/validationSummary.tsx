@@ -10,7 +10,7 @@ import {
   ANCHOR_TARGET,
   REL_ATTRIBUTE,
 } from "@databiosphere/findable-ui/lib/components/Links/common/entities";
-import { CHIP_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/chip";
+import { STATUS_CHIP_PROPS } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/constants";
 import { Stack, Tooltip } from "@mui/material";
 import Link from "next/link";
 import { type JSX, type ReactNode } from "react";
@@ -35,7 +35,7 @@ export const ValidationSummary = ({
   if (validators.length === 0)
     return (
       <ValidationStatusChipCell
-        color={CHIP_PROPS.COLOR.DEFAULT}
+        color={STATUS_CHIP_PROPS.COLOR.DEFAULT}
         label="No relevant results"
         errorMessage={validationErrorMessage}
       />

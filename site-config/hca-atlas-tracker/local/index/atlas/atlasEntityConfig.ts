@@ -166,9 +166,9 @@ export const atlasEntityConfig: EntityConfig = {
       },
       {
         componentConfig: {
-          component: C.StatusBadge,
+          component: C.StatusChip,
           viewBuilder: V.buildStatus,
-        } as ComponentConfig<typeof C.StatusBadge, HCAAtlasTrackerListAtlas>,
+        } as ComponentConfig<typeof C.StatusChip, HCAAtlasTrackerListAtlas>,
         enableGrouping: true,
         header: HCA_ATLAS_TRACKER_CATEGORY_LABEL.ENDORSEMENT_STATUS,
         id: HCA_ATLAS_TRACKER_CATEGORY_KEY.ENDORSEMENT_STATUS,

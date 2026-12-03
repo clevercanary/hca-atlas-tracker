@@ -2,7 +2,7 @@ import {
   FILE_VALIDATION_STATUS,
   INTEGRITY_STATUS,
 } from "@/app/apis/catalog/hca-atlas-tracker/common/entities";
-import { CHIP_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/chip";
+import { STATUS_CHIP_PROPS } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/constants";
 import { type JSX } from "react";
 import { ValidationStatus } from "./components/ValidationStatus/validationStatus";
 import { ValidationStatusChipCell } from "./components/ValidationStatusChipCell/validationStatusChipCell";
@@ -47,7 +47,7 @@ export const ValidationStatusCell = ({
       // If summary is absent, integrity should be invalid and a chip is rendered
       return (
         <ValidationStatusChipCell
-          color={CHIP_PROPS.COLOR.ERROR}
+          color={STATUS_CHIP_PROPS.COLOR.ERROR}
           label="Integrity failed"
           errorMessage={validationErrorMessage}
         />
@@ -56,7 +56,7 @@ export const ValidationStatusCell = ({
       // If both types of result are somehow missing, render a fallback to communicate this
       return (
         <ValidationStatusChipCell
-          color={CHIP_PROPS.COLOR.DEFAULT}
+          color={STATUS_CHIP_PROPS.COLOR.DEFAULT}
           label="Results not found"
           errorMessage={validationErrorMessage}
         />

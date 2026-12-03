@@ -1,5 +1,5 @@
-import { getAtlasPublishStatusBadgeProps } from "@/app/viewModelBuilders/catalog/hca-atlas-tracker/common/viewModelBuilders";
-import { StatusBadge } from "@databiosphere/findable-ui/lib/components/common/StatusBadge/statusBadge";
+import { getAtlasPublishStatusChipProps } from "@/app/viewModelBuilders/catalog/hca-atlas-tracker/common/viewModelBuilders";
+import { StatusChip } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/statusChip";
 import { type JSX } from "react";
 
 export interface AtlasPublishStatusProps {
@@ -9,5 +9,5 @@ export interface AtlasPublishStatusProps {
 export const AtlasPublishStatus = ({
   publishedAt,
 }: AtlasPublishStatusProps): JSX.Element => {
-  return <StatusBadge {...getAtlasPublishStatusBadgeProps(publishedAt)} />;
+  return <StatusChip {...getAtlasPublishStatusChipProps(publishedAt)} />;
 };

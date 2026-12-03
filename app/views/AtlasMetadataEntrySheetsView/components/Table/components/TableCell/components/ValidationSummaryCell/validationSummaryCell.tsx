@@ -1,10 +1,10 @@
 import { ROUTE } from "@/app/routes/constants";
 import { type MetadataEntrySheet } from "@/app/views/AtlasMetadataEntrySheetsView/entities";
-import { CHIP_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/chip";
-import { Chip, Grid, Link as MLink } from "@mui/material";
+import { Grid, Link as MLink } from "@mui/material";
 import { type CellContext } from "@tanstack/react-table";
 import Link from "next/link";
 import { type JSX } from "react";
+import { ValidationSummaryChip } from "./components/ValidationSummaryChip/validationSummaryChip.styles";
 import { type ValidationSummaryCellProps } from "./types";
 import {
   getErrorCountColor,
@@ -21,11 +21,10 @@ export const ValidationSummaryCell = ({
   const { atlasId, entrySheetValidationId, errorCount } = getValue();
   return (
     <Grid container direction="column" gap={1}>
-      <Chip
+      <ValidationSummaryChip
         color={getErrorCountColor(errorCount)}
         icon={getErrorCountIcon(errorCount)}
         label={getErrorCountLabel(errorCount)}
-        variant={CHIP_PROPS.VARIANT.STATUS}
       />
       {errorCount > 0 && (
         <MLink

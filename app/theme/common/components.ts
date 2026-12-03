@@ -41,32 +41,3 @@ export const MuiButton = (theme: Theme): Components["MuiButton"] => {
     },
   };
 };
-
-export const MuiChip = (theme: Theme): Components<Theme>["MuiChip"] => {
-  return {
-    variants: [
-      ...(theme.components?.MuiChip?.variants ?? []),
-      {
-        props: { color: "default", variant: "status" },
-        style: {
-          backgroundColor: theme.palette.smoke.main,
-          color: theme.palette.ink.light,
-        },
-      },
-      {
-        props: { color: "caution" },
-        style: {
-          backgroundColor: theme.palette.caution.light,
-          color: theme.palette.caution.main,
-        },
-      },
-      {
-        props: { color: "successDark" },
-        style: {
-          backgroundColor: theme.palette.success.dark,
-          color: theme.palette.success.light,
-        },
-      },
-    ],
-  };
-};

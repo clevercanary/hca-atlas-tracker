@@ -1,6 +1,6 @@
 import { type ATLAS_STATUS } from "@/app/apis/catalog/hca-atlas-tracker/common/entities";
-import { getAtlasStatusBadgeProps } from "@/app/viewModelBuilders/catalog/hca-atlas-tracker/common/viewModelBuilders";
-import { StatusBadge } from "@databiosphere/findable-ui/lib/components/common/StatusBadge/statusBadge";
+import { getAtlasStatusChipProps } from "@/app/viewModelBuilders/catalog/hca-atlas-tracker/common/viewModelBuilders";
+import { StatusChip } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/statusChip";
 import { type JSX } from "react";
 
 export interface AtlasStatusProps {
@@ -10,5 +10,5 @@ export interface AtlasStatusProps {
 export const AtlasStatus = ({
   atlasStatus,
 }: AtlasStatusProps): JSX.Element | null => {
-  return <StatusBadge {...getAtlasStatusBadgeProps(atlasStatus)} />;
+  return <StatusChip {...getAtlasStatusChipProps(atlasStatus)} />;
 };

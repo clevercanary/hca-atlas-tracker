@@ -1,6 +1,6 @@
 import { FILE_VALIDATION_STATUS_NAME_LABEL } from "@/app/apis/catalog/hca-atlas-tracker/common/constants";
 import { type FILE_VALIDATION_STATUS } from "@/app/apis/catalog/hca-atlas-tracker/common/entities";
-import { type ChipProps } from "@mui/material";
+import { type StatusChipProps } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/types";
 import { VALIDATION_STATUS_COLOR } from "./constants";
 
 /**
@@ -10,7 +10,7 @@ import { VALIDATION_STATUS_COLOR } from "./constants";
  */
 export function buildValidationStatus(
   validationStatus: FILE_VALIDATION_STATUS,
-): Pick<ChipProps, "color" | "label"> {
+): Pick<StatusChipProps, "color" | "label"> {
   return {
     color: VALIDATION_STATUS_COLOR[validationStatus],
     label: FILE_VALIDATION_STATUS_NAME_LABEL[validationStatus],

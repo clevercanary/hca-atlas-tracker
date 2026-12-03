@@ -25,10 +25,10 @@ export const ATLASES: ColumnConfig<HCAAtlasTrackerListSourceStudy> = {
 export const HCA_DATA_REPOSITORY_STATUS: ColumnConfig<HCAAtlasTrackerListSourceStudy> =
   {
     componentConfig: {
-      component: C.IconStatusBadge,
+      component: C.IconStatusChip,
       viewBuilder: V.buildSourceStudyHcaDataRepositoryStatus,
     } as ComponentConfig<
-      typeof C.IconStatusBadge,
+      typeof C.IconStatusChip,
       HCAAtlasTrackerListSourceStudy
     >,
     enableGrouping: false,

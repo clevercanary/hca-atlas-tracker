@@ -30,6 +30,8 @@ export function getInputComponent(
  * Mui InputBaseComponentProps accommodates arbitrary additional props coming from the `inputProps` prop.
  * When `viewBuilder` is set but returns undefined, the result omits `viewProps`
  * entirely so the default `<input>` element doesn't receive an unknown DOM prop.
+ * The `viewBuilder` is not called while `value` is undefined: a form's values
+ * arrive after its entity loads, so the field renders empty until then.
  * @param value - Input value.
  * @param viewBuilder - View builder for the input component.
  * @returns Props for the input component.
@@ -38,7 +40,7 @@ export function getInputProps<C extends ElementType = "input">(
   value: unknown,
   viewBuilder?: ControllerViewBuilder<C>,
 ): InputBaseComponentProps & { viewProps?: ViewPropsOf<C> } {
-  if (viewBuilder) {
+  if (viewBuilder && value !== undefined) {
     const viewProps = viewBuilder(value);
     if (viewProps !== undefined) return { viewProps };
   }

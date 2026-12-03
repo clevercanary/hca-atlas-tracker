@@ -6,7 +6,6 @@ export { GitHubIcon } from "@databiosphere/findable-ui/lib/components/common/Cus
 export { OpenInNewIcon } from "@databiosphere/findable-ui/lib/components/common/CustomIcon/components/OpenInNewIcon/openInNewIcon";
 export { UnLinkIcon } from "@databiosphere/findable-ui/lib/components/common/CustomIcon/components/UnLinkIcon/unLinkIcon";
 export { Sections } from "@databiosphere/findable-ui/lib/components/common/Sections/sections";
-export { StatusBadge } from "@databiosphere/findable-ui/lib/components/common/StatusBadge/statusBadge";
 export { DetailViewTable } from "@databiosphere/findable-ui/lib/components/Detail/components/DetailViewTable/detailViewTable";
 export {
   BackPageContentMainColumn,
@@ -17,10 +16,11 @@ export { BackPageHero } from "@databiosphere/findable-ui/lib/components/Layout/c
 export { Logo } from "@databiosphere/findable-ui/lib/components/Layout/components/Header/components/Content/components/Logo/logo";
 export { Link } from "@databiosphere/findable-ui/lib/components/Links/components/Link/link";
 export { BasicCell } from "@databiosphere/findable-ui/lib/components/Table/components/TableCell/components/BasicCell/basicCell";
-export { ChipCell } from "@databiosphere/findable-ui/lib/components/Table/components/TableCell/components/ChipCell/chipCell";
 export { LinkCell } from "@databiosphere/findable-ui/lib/components/Table/components/TableCell/components/LinkCell/linkCell";
 export { NTagCell } from "@databiosphere/findable-ui/lib/components/Table/components/TableCell/components/NTagCell/nTagCell";
 export { RowDrawer } from "@databiosphere/findable-ui/lib/components/Table/components/TableToolbar/components/RowPreview/components/RowDrawer/rowDrawer";
+export { IconStatusChip } from "@databiosphere/findable-ui/lib/contracts/cc/IconStatusChip/iconStatusChip";
+export { StatusChip } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/statusChip";
 export { AlertTitle } from "@mui/material";
 export { IconButton } from "./common/IconButton/iconButton";
 export { FileDownloadCell } from "./Entity/components/common/Table/components/TableCell/components/FileDownloadCell/fileDownloadCell";
@@ -37,7 +37,6 @@ export { CAPCell } from "./Table/components/TableCell/components/CAPCell/capCell
 export { CAPIngestStatusCell } from "./Table/components/TableCell/components/CAPIngestStatusCell/capIngestStatusCell";
 export { AtlasCell } from "./Table/components/TableCell/components/Cell/AtlasCell/atlasCell";
 export { GroupedRowSelectionCell } from "./Table/components/TableCell/components/GroupedRowSelectionCell/groupedRowSelectionCell";
-export { IconStatusBadge } from "./Table/components/TableCell/components/IconStatusBadge/iconStatusBadge";
 export { PinnedNTagCell } from "./Table/components/TableCell/components/NTagCell/components/PinnedNTagCell/pinnedNTagCell";
 export { ReleaseDateCell } from "./Table/components/TableCell/components/ReleaseDateCell/releaseDateCell";
 export { RowSelectionCell } from "./Table/components/TableCell/components/RowSelectionCell/rowSelectionCell";

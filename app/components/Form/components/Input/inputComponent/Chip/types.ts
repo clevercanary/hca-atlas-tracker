@@ -1,8 +1,6 @@
-import {
-  type InputBaseComponentProps,
-  type ChipProps as MChipProps,
-} from "@mui/material";
+import { type AppStatusChipProps } from "@/app/components/common/AppStatusChip/types";
+import { type InputBaseComponentProps } from "@mui/material";
 
 export type Props = InputBaseComponentProps & {
-  viewProps?: Pick<MChipProps, "color" | "label" | "variant">;
+  viewProps?: Pick<AppStatusChipProps, "color" | "label">;
 };

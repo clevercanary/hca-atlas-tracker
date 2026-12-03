@@ -4,9 +4,9 @@ import {
   SECTION_STATUS,
   type SectionStatus,
 } from "@/app/views/AtlasStatusView/components/StatusDashboard/types";
-import { ErrorIcon } from "@databiosphere/findable-ui/lib/components/common/CustomIcon/components/ErrorIcon/errorIcon";
-import { InProgressIcon } from "@databiosphere/findable-ui/lib/components/common/CustomIcon/components/InProgressIcon/inProgressIcon";
-import { SuccessIcon } from "@databiosphere/findable-ui/lib/components/common/CustomIcon/components/SuccessIcon/successIcon";
+import { ErrorIcon } from "@databiosphere/findable-ui/lib/contracts/cc/icons/ErrorIcon/errorIcon";
+import { InProgressIcon } from "@databiosphere/findable-ui/lib/contracts/cc/icons/InProgressIcon/inProgressIcon";
+import { SuccessIcon } from "@databiosphere/findable-ui/lib/contracts/cc/icons/SuccessIcon/successIcon";
 import { type ChipProps, type SvgIconProps } from "@mui/material";
 import { type ComponentType } from "react";
 
