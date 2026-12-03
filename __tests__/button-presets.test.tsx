@@ -47,7 +47,6 @@ describe("source datasets selection FormActions", () => {
 });
 
 describe("Banner", () => {
-  // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts through `expectSecondaryOutlined` and `expectPrimaryContained`
   it("renders Discard as outlined secondary and Save as contained primary", () => {
     render(<Banner {...makeFormManager({ isDirty: true })} />);
     expectSecondaryOutlined("Discard");
@@ -56,7 +55,6 @@ describe("Banner", () => {
 });
 
 describe("Popup", () => {
-  // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts through `expectSecondaryOutlined` and `expectPrimaryContained`
   it("renders Discard as outlined secondary and Save as contained primary", () => {
     render(
       <Popup {...makeFormManager({ isLeaving: true })} content="Unsaved" />,
@@ -67,7 +65,6 @@ describe("Popup", () => {
 });
 
 describe("AtlasActionButton", () => {
-  // eslint-disable-next-line sonarjs/assertions-in-tests -- asserts through `expectSecondaryOutlined`
   it("renders as outlined secondary", () => {
     render(<AtlasActionButton>Publish</AtlasActionButton>);
     expectSecondaryOutlined("Publish");

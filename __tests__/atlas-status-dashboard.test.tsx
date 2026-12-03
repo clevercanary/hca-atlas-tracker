@@ -75,7 +75,7 @@ const ZERO_SUMMARY: AtlasStatusSummary = {
   sourceStudies: { published: 0, total: 0, unpublished: 0 },
 };
 
-function Wrapper({ children }: { children: ReactNode }): JSX.Element {
+function Wrapper({ children }: Readonly<{ children: ReactNode }>): JSX.Element {
   return <ThemeProvider theme={TEST_THEME}>{children}</ThemeProvider>;
 }
 

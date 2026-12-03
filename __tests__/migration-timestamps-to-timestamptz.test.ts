@@ -192,7 +192,6 @@ async function getColumnValue<T>(
   id: string | undefined,
   asText = false,
 ): Promise<T> {
-  // eslint-disable-next-line sonarjs/sql-queries -- the identifiers come from this file's own constants
   const { rows } = await client.query<{ value: T }>(
     `SELECT ${column}${asText ? "::text" : ""} AS value FROM hat.${table} WHERE id = $1`,
     [id],

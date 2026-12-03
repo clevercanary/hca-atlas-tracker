@@ -53,7 +53,7 @@ const TEST_ATLAS_ID = "test-atlas-id-123";
  * @param props.children - React children.
  * @returns themed wrapper.
  */
-function Wrapper({ children }: { children: ReactNode }): JSX.Element {
+function Wrapper({ children }: Readonly<{ children: ReactNode }>): JSX.Element {
   return <ThemeProvider theme={TEST_THEME}>{children}</ThemeProvider>;
 }
 
