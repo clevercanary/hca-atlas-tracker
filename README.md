@@ -66,18 +66,6 @@ Coverage measures the production TypeScript named by `COVERAGE_DIRS` and `COVERA
 
 Each floor is the measured coverage, rounded down, minus 1. To raise the floors, run `npm run test:coverage` and apply the same rule to its "All files" lines and branches.
 
-### Updating saved CELLxGENE file info
+### Saved CELLxGENE file info
 
-To get Tier 1 metadata status, dataset files from CELLxGENE must be downloaded and read. This is done using a Python script, which exports a JSON file that's saved in the repository. To run the script:
-
-- Create and activate the virtual environment, if necessary:
-  - Use Python 3.12.4.
-  - In the root of this repository, run `python3 -m venv ./venv`.
-  - Run `source venv/bin/activate` to activate the environment.
-  - Run `pip install -r catalog/build/requirements.txt` to install dependencies.
-  - `deactivate` can be run to deactivate the virtual environment.
-- Run `python3 catalog/build/get_cellxgene_files_info.py`.
-- Troubleshooting:
-  - If the script exits unexpectedly, the same command can be run again to resume. If resuming is not desired, `catalog/build/temporary/in-progress-info.json` should be deleted.
-  - If a dataset is skipped due to a temporary HTTP error, the script can be re-run to patch missing info.
-  - If the script crashes due to a file being to large, the `MAX_FILE_SIZE` variable in `get_cellxgene_files_info.py` can be edited to limit which files are processed.
+The CELLxGENE file info at `catalog/output/cellxgene-info.json`, used by the "Ingest Tier 1 metadata" validation, was previously generated from CELLxGENE dataset files by scripts in this repository, but is no longer maintained. For simplicity, the validation is currently retained and will continue to generate tasks, but will reflect the likely-outdated information from `cellxgene-info.json`.
