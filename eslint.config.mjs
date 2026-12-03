@@ -132,8 +132,8 @@ const config = [
     // Test code. Type information lets sonarjs rules follow calls into
     // imported helpers, so `sonarjs/assertions-in-tests` sees the assertions
     // in `expect*` helpers; production code is linted without it. With type
-    // information, `sonarjs/sql-queries` does not report SQL built from
-    // template strings here, so test SQL is not checked by it.
+    // information, `sonarjs/sql-queries` does not report `pg` `query` calls
+    // here, so test SQL is not checked by it.
     files: [
       "**/__tests__/**/*.{ts,tsx}",
       "**/*.test.{ts,tsx}",

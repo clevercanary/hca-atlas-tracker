@@ -338,7 +338,7 @@ The database uses schema `hat` (Human Atlas Tracker). See `docs/entity-relations
 - **Type-only imports**: Any import used only in type positions must carry the inline `type` keyword (e.g. `import { type Foo, bar } from "./mod"`, `import { type Foo } from "./mod"`) — enforced by `@typescript-eslint/consistent-type-imports` (`inline-type-imports`). `JSX` is a type-only namespace, so `import { JSX }` becomes `import { type JSX }`. Existing `typeof import("…")` annotations are left as-is.
 - **Sorted keys**: Object keys, destructuring, interfaces, and string enums must be alphabetically sorted
 - **SonarJS**: Code quality and complexity checks
-- **Type-aware test linting**: Test code (`__tests__/`, `*.test.{ts,tsx}`, `testing/`) is linted with type information, so `sonarjs/assertions-in-tests` sees assertions made inside imported `expect*` helpers; a test that asserts through one needs no disable. Production code is linted without type information. With type information, `sonarjs/sql-queries` does not report SQL built from template strings, so it does not check test SQL.
+- **Type-aware test linting**: Test code (`__tests__/`, `*.test.{ts,tsx}`, `testing/`) is linted with type information, so `sonarjs/assertions-in-tests` sees assertions made inside imported `expect*` helpers; a test that asserts through one needs no disable. Production code is linted without type information. With type information, `sonarjs/sql-queries` does not report `pg` `query` calls, so it does not check test SQL.
 - **React hooks**: Exhaustive dependencies required
 
 **Prettier:**
