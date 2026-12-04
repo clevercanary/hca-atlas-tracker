@@ -18,9 +18,9 @@ import { getDOILink } from "@/app/viewModelBuilders/catalog/hca-atlas-tracker/co
 import { type PUBLICATION_STATUS } from "@/app/views/AddNewSourceStudyView/common/entities";
 import { FIELD_NAME } from "@/app/views/SourceStudyView/common/constants";
 import { type SourceStudyEditData } from "@/app/views/SourceStudyView/common/entities";
-import { ErrorIcon } from "@databiosphere/findable-ui/lib/components/common/CustomIcon/components/ErrorIcon/errorIcon";
-import { SuccessIcon } from "@databiosphere/findable-ui/lib/components/common/CustomIcon/components/SuccessIcon/successIcon";
 import { Link } from "@databiosphere/findable-ui/lib/components/Links/components/Link/link";
+import { ErrorIcon } from "@databiosphere/findable-ui/lib/contracts/cc/icons/ErrorIcon/errorIcon";
+import { SuccessIcon } from "@databiosphere/findable-ui/lib/contracts/cc/icons/SuccessIcon/successIcon";
 import { SVG_ICON_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/svgIcon";
 import { Fragment, type JSX, useCallback } from "react";
 import { Controller } from "react-hook-form";

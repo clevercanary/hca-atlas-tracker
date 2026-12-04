@@ -1,18 +1,17 @@
 import { type CAP_INGEST_STATUS } from "@/app/apis/catalog/hca-atlas-tracker/common/entities";
-import { CHIP_PROPS as APP_CHIP_PROPS } from "@/app/styles/common/mui/chip";
-import { CHIP_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/chip";
-import { type ChipProps } from "@mui/material";
+import { APP_STATUS_CHIP_PROPS } from "@/app/components/common/AppStatusChip/constants";
+import { type AppStatusChipColor } from "@/app/components/common/AppStatusChip/types";
 
 export const CAP_INGEST_STATUS_COLOR: Record<
   CAP_INGEST_STATUS,
-  ChipProps["color"]
+  AppStatusChipColor
 > = {
-  CAP_READY: CHIP_PROPS.COLOR.SUCCESS,
-  CAP_VALIDATION_FAILED: CHIP_PROPS.COLOR.ERROR,
-  INFO_REQUIRED: CHIP_PROPS.COLOR.WARNING,
-  NEEDS_VALIDATION: CHIP_PROPS.COLOR.WARNING,
-  NOT_REQUIRED: CHIP_PROPS.COLOR.DEFAULT,
-  PUBLISHED: APP_CHIP_PROPS.COLOR.SUCCESS_DARK,
+  CAP_READY: APP_STATUS_CHIP_PROPS.COLOR.SUCCESS,
+  CAP_VALIDATION_FAILED: APP_STATUS_CHIP_PROPS.COLOR.ERROR,
+  INFO_REQUIRED: APP_STATUS_CHIP_PROPS.COLOR.WARNING,
+  NEEDS_VALIDATION: APP_STATUS_CHIP_PROPS.COLOR.WARNING,
+  NOT_REQUIRED: APP_STATUS_CHIP_PROPS.COLOR.DEFAULT,
+  PUBLISHED: APP_STATUS_CHIP_PROPS.COLOR.SUCCESS_DARK,
 };
 
 export const CAP_INGEST_STATUS_LABEL: Record<CAP_INGEST_STATUS, string> = {

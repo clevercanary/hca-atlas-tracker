@@ -12,8 +12,7 @@ import {
   CAP_INGEST_STATUS_LABEL,
 } from "@/app/components/Table/components/TableCell/components/CAPIngestStatusCell/constants";
 import { VALIDATION_STATUS_COLOR } from "@/app/components/Table/components/TableCell/components/ValidationStatusCell/components/ValidationStatus/constants";
-import { STATUS_BADGE_COLOR } from "@databiosphere/findable-ui/lib/components/common/StatusBadge/statusBadge";
-import { CHIP_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/chip";
+import { STATUS_CHIP_PROPS } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/constants";
 
 /**
  * Build props for the CAP ingest status Chip component.
@@ -25,7 +24,6 @@ export function buildCAPIngestStatus(value: unknown): Props["viewProps"] {
   return {
     color: CAP_INGEST_STATUS_COLOR[status],
     label: CAP_INGEST_STATUS_LABEL[status],
-    variant: CHIP_PROPS.VARIANT.STATUS,
   };
 }
 
@@ -39,9 +37,8 @@ export function buildCAPIngestStatus(value: unknown): Props["viewProps"] {
 export function buildReleaseDate(value: unknown): Props["viewProps"] {
   if (value === UNPUBLISHED) {
     return {
-      color: STATUS_BADGE_COLOR.INFO,
+      color: STATUS_CHIP_PROPS.COLOR.INFO,
       label: "Draft",
-      variant: CHIP_PROPS.VARIANT.STATUS,
     };
   }
   return undefined;
@@ -57,6 +54,5 @@ export function buildValidationStatus(value: unknown): Props["viewProps"] {
   return {
     color: VALIDATION_STATUS_COLOR[validationStatus],
     label: FILE_VALIDATION_STATUS_NAME_LABEL[validationStatus],
-    variant: CHIP_PROPS.VARIANT.STATUS,
   };
 }

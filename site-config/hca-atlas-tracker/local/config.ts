@@ -174,10 +174,6 @@ export function makeConfig(
     redirectRootToPath: ROUTE.LANDING,
     themeOptions: {
       palette: {
-        caution: {
-          light: "#FFEB78",
-          main: "#956F00",
-        },
         primary: {
           dark: "#005EA9",
           main: "#1C7CC7",

@@ -1,5 +1,5 @@
-import { DownloadIcon } from "@databiosphere/findable-ui/lib/components/common/CustomIcon/components/DownloadIcon/downloadIcon";
 import { useDialog } from "@databiosphere/findable-ui/lib/components/common/Dialog/hooks/useDialog";
+import { DownloadIcon } from "@databiosphere/findable-ui/lib/contracts/cc/icons/DownloadIcon/downloadIcon";
 import { IconButton } from "@mui/material";
 import { Fragment, type JSX } from "react";
 import { Dialog } from "./components/Dialog/dialog";

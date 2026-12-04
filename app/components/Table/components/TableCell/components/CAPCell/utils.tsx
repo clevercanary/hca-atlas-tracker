@@ -1,12 +1,12 @@
 import { CAP_INGEST_STATUS } from "@/app/apis/catalog/hca-atlas-tracker/common/entities";
-import { Chip } from "@/app/components/common/Chip/chip";
+import { AppStatusChip } from "@/app/components/common/AppStatusChip/appStatusChip";
+import { APP_STATUS_CHIP_PROPS } from "@/app/components/common/AppStatusChip/constants";
+import { type AppStatusChipProps } from "@/app/components/common/AppStatusChip/types";
 import {
   CAP_INGEST_STATUS_COLOR,
   CAP_INGEST_STATUS_LABEL,
 } from "@/app/components/Table/components/TableCell/components/CAPIngestStatusCell/constants";
 import { type LinkProps } from "@databiosphere/findable-ui/lib/components/Links/components/Link/link";
-import { CHIP_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/chip";
-import { type ComponentProps } from "react";
 import { type Props } from "./entities";
 
 /**
@@ -17,7 +17,7 @@ import { type Props } from "./entities";
  * @param props - CAP cell component props.
  * @returns Chip props appropriate for the CAP cell.
  */
-function getChipProps(props: Props): ComponentProps<typeof Chip> {
+function getChipProps(props: Props): AppStatusChipProps {
   if ("capIngestStatus" in props) {
     // Get the CAP ingest status.
     const status = props.capIngestStatus;
@@ -27,16 +27,14 @@ function getChipProps(props: Props): ComponentProps<typeof Chip> {
       return {
         color: CAP_INGEST_STATUS_COLOR[status],
         label: CAP_INGEST_STATUS_LABEL[status],
-        variant: CHIP_PROPS.VARIANT.STATUS,
       };
     }
   }
 
   // Return a chip with label "TODO".
   return {
-    color: CHIP_PROPS.COLOR.INFO,
+    color: APP_STATUS_CHIP_PROPS.COLOR.INFO,
     label: "TODO",
-    variant: CHIP_PROPS.VARIANT.STATUS,
   };
 }
 
@@ -55,7 +53,7 @@ export function getLinkProps(props: Props): LinkProps {
 
   // Return link props with the chip.
   return {
-    label: Chip(getChipProps(props)),
+    label: <AppStatusChip {...getChipProps(props)} />,
     url: "",
   };
 }

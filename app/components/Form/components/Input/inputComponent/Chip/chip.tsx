@@ -1,4 +1,4 @@
-import { Chip as MChip } from "@mui/material";
+import { AppStatusChip } from "@/app/components/common/AppStatusChip/appStatusChip";
 import { type JSX, forwardRef } from "react";
 import { type Props } from "./types";
 
@@ -6,5 +6,7 @@ export const Chip = forwardRef<HTMLDivElement, Props>(function Chip(
   { viewProps }: Props,
   ref,
 ): JSX.Element {
-  return <MChip {...viewProps} ref={ref} />;
+  // The input renders this component only when its view builder returns view props.
+  if (!viewProps) throw new Error("Chip input rendered without view props");
+  return <AppStatusChip {...viewProps} ref={ref} />;
 });

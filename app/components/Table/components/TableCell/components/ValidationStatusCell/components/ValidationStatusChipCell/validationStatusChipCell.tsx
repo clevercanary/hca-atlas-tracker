@@ -1,11 +1,7 @@
-import { ChipCell } from "@databiosphere/findable-ui/lib/components/Table/components/TableCell/components/ChipCell/chipCell";
-import { type ChipProps, Tooltip } from "@mui/material";
+import { StatusChip } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/statusChip";
+import { Tooltip } from "@mui/material";
 import { type JSX } from "react";
-import { buildValidationStatusChipCell } from "./utils";
-
-interface Props extends Pick<ChipProps, "color" | "label"> {
-  errorMessage: string | null;
-}
+import { type Props } from "./types";
 
 export const ValidationStatusChipCell = ({
   errorMessage,
@@ -20,7 +16,7 @@ export const ValidationStatusChipCell = ({
     >
       {/* The span here serves as a wrapper that can receive the ref provided by `Tooltip` */}
       <span>
-        <ChipCell {...buildValidationStatusChipCell(chipProps)} />
+        <StatusChip {...chipProps} />
       </span>
     </Tooltip>
   );

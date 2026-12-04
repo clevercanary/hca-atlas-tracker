@@ -173,10 +173,10 @@ export const TARGET_COMPLETION: ColumnConfig<HCAAtlasTrackerListValidationRecord
 
 export const TASK_STATUS: ColumnConfig<HCAAtlasTrackerListValidationRecord> = {
   componentConfig: {
-    component: C.StatusBadge,
+    component: C.StatusChip,
     viewBuilder: V.buildTaskStatus,
   } as ComponentConfig<
-    typeof C.StatusBadge,
+    typeof C.StatusChip,
     HCAAtlasTrackerListValidationRecord
   >,
   enableGrouping: true,
