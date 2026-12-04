@@ -4,12 +4,16 @@ import { type MetadataEntrySheet } from "@/app/views/AtlasMetadataEntrySheetsVie
 import { getChip, renderWithTheme } from "@/testing/chips";
 import { ErrorIcon } from "@databiosphere/findable-ui/lib/contracts/cc/icons/ErrorIcon/errorIcon";
 import { SuccessIcon } from "@databiosphere/findable-ui/lib/contracts/cc/icons/SuccessIcon/successIcon";
+import { FONT } from "@databiosphere/findable-ui/lib/styles/common/constants/font";
 import { PALETTE } from "@databiosphere/findable-ui/lib/styles/common/constants/palette";
+import { matchers } from "@emotion/jest";
 import { describe, expect, it } from "@jest/globals";
 import { type CellContext } from "@tanstack/react-table";
 import "@testing-library/jest-dom";
 import { render } from "@testing-library/react";
 import { type ElementType } from "react";
+
+expect.extend(matchers);
 
 /**
  * Renders the validation summary cell for the given error count.
@@ -42,7 +46,7 @@ describe("ValidationSummaryCell chip", () => {
     [1, "1 error", "warning", PALETTE.WARNING_LIGHT, ErrorIcon],
     [3, "3 errors", "error", PALETTE.ALERT_LIGHT, ErrorIcon],
   ])(
-    "%i errors give %s with the %s colour, its icon and the status ring",
+    "%i errors give %s with the %s colour, its icon, the status ring and the label font",
     (errorCount, label, color, background, icon) => {
       renderCell(errorCount);
       const chip = getChip(label);
@@ -52,6 +56,9 @@ describe("ValidationSummaryCell chip", () => {
       expect(chip).toHaveStyle({
         backgroundColor: background,
         boxShadow: `0 0 0 2px ${PALETTE.COMMON_WHITE}`,
+      });
+      expect(chip).toHaveStyleRule("font", FONT.BODY_SMALL_500, {
+        target: ".MuiChip-label",
       });
       expect(chip.querySelector(".MuiChip-icon path")?.getAttribute("d")).toBe(
         iconPath(icon),
