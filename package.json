@@ -30,7 +30,7 @@
     "@hookform/resolvers": "^3.3.4",
     "@mdx-js/loader": "^3",
     "@mdx-js/react": "^3",
-    "@mui/icons-material": "^7",
+    "@mui/icons-material": "^9",
     "@mui/material": "^7",
     "@mui/material-nextjs": "^9",
     "@next/mdx": "^16.4.5",
