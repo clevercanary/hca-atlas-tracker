@@ -89,7 +89,7 @@
     "@types/sns-validator": "^0.3.3",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "aws-sdk-client-mock": "^4.1.0",
-    "babel-loader": "^8.2.5",
+    "babel-loader": "^10.1.1",
     "eslint": "^9",
     "eslint-config-next": "^16.4.5",
     "eslint-config-prettier": "^10.1.8",
