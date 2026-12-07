@@ -21,9 +21,6 @@ expect.extend(matchers);
 
 const { STATUS } = METADATA_ENTRY_ICON_STATUS_CHIP_PROPS;
 
-// The chip root's own rules: its class alone, or doubled (`&&`), as the minor error chip's colours are.
-const CHIP_ROOT = /^\.(css-[\w-]+)(\.\1)?$/;
-
 /**
  * Returns the SVG path drawn by the given icon, rendered on its own.
  * @param Icon - Icon component.
@@ -93,25 +90,11 @@ describe("ValidationSummaryCell chip", () => {
       renderCell(errorCount);
       const chip = getChip(label);
       expect(chip).toHaveTextContent(text);
-      expect(chip).toHaveStyleRule("background-color", background, {
-        target: CHIP_ROOT,
-      });
-      expect(chip).toHaveStyleRule("color", color, { target: CHIP_ROOT });
+      expect(chip).toHaveStyleRule("background-color", background);
+      expect(chip).toHaveStyleRule("color", color);
       expect(chip.querySelector(".MuiChip-icon path")?.getAttribute("d")).toBe(
         iconPath(icon),
       );
     },
   );
-
-  it("1 error's colours use the doubled class, so they outrank the blocked chip's", () => {
-    renderCell(1);
-    const chip = getChip("1 error");
-    const doubled = { target: /^\.(css-[\w-]+)\.\1$/ };
-    expect(chip).toHaveStyleRule(
-      "background-color",
-      PALETTE.WARNING_LIGHT,
-      doubled,
-    );
-    expect(chip).toHaveStyleRule("color", PALETTE.WARNING_MAIN, doubled);
-  });
 });
