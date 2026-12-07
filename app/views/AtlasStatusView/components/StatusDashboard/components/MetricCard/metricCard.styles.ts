@@ -1,8 +1,12 @@
 import { FluidPaper } from "@databiosphere/findable-ui/lib/components/common/Paper/components/FluidPaper/fluidPaper";
 import { sectionPadding } from "@databiosphere/findable-ui/lib/components/common/Section/section.styles";
+import { IconStatusChip } from "@databiosphere/findable-ui/lib/contracts/cc/IconStatusChip/iconStatusChip";
+import { StatusChip } from "@databiosphere/findable-ui/lib/contracts/cc/StatusChip/statusChip";
+import { FONT } from "@databiosphere/findable-ui/lib/styles/common/constants/font";
 import { PALETTE } from "@databiosphere/findable-ui/lib/styles/common/constants/palette";
+import { css } from "@emotion/react";
 import styled from "@emotion/styled";
-import { Chip, LinearProgress, Stack } from "@mui/material";
+import { LinearProgress, Stack } from "@mui/material";
 
 export const StyledFluidPaper = styled(FluidPaper)`
   align-self: flex-start;
@@ -27,12 +31,19 @@ export const StyledProgress = styled(LinearProgress)`
   }
 `;
 
-export const StyledChip = styled(Chip)`
-  align-self: flex-start;
-
-  .MuiSvgIcon-fontSizeXxsmall {
-    font-size: 12px;
+// The badges' labels are regular weight.
+const badgeLabel = css`
+  .MuiChip-label {
+    font: ${FONT.BODY_SMALL_400};
   }
+`;
+
+export const StyledIconStatusChip = styled(IconStatusChip)`
+  ${badgeLabel};
+`;
+
+export const StyledStatusChip = styled(StatusChip)`
+  ${badgeLabel};
 `;
 
 // Section heading row: heading on the left, rollup status icon on the right

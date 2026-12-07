@@ -4,13 +4,9 @@ import { Grid, Link as MLink } from "@mui/material";
 import { type CellContext } from "@tanstack/react-table";
 import Link from "next/link";
 import { type JSX } from "react";
-import { ValidationSummaryChip } from "./components/ValidationSummaryChip/validationSummaryChip.styles";
+import { MetadataEntryIconStatusChip } from "./components/MetadataEntryIconStatusChip/metadataEntryIconStatusChip";
 import { type ValidationSummaryCellProps } from "./types";
-import {
-  getErrorCountColor,
-  getErrorCountIcon,
-  getErrorCountLabel,
-} from "./utils";
+import { getErrorCountLabel, getErrorCountStatus } from "./utils";
 
 export const ValidationSummaryCell = ({
   getValue,
@@ -21,10 +17,9 @@ export const ValidationSummaryCell = ({
   const { atlasId, entrySheetValidationId, errorCount } = getValue();
   return (
     <Grid container direction="column" gap={1}>
-      <ValidationSummaryChip
-        color={getErrorCountColor(errorCount)}
-        icon={getErrorCountIcon(errorCount)}
+      <MetadataEntryIconStatusChip
         label={getErrorCountLabel(errorCount)}
+        status={getErrorCountStatus(errorCount)}
       />
       {errorCount > 0 && (
         <MLink

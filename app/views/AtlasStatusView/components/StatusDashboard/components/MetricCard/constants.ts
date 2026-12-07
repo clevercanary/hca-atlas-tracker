@@ -1,32 +1,23 @@
 import {
   BADGE_VARIANT,
-  type BadgeVariant,
   SECTION_STATUS,
   type SectionStatus,
 } from "@/app/views/AtlasStatusView/components/StatusDashboard/types";
+import { ICON_STATUS_CHIP_PROPS } from "@databiosphere/findable-ui/lib/contracts/cc/IconStatusChip/constants";
+import { type IconStatus } from "@databiosphere/findable-ui/lib/contracts/cc/IconStatusChip/types";
 import { ErrorIcon } from "@databiosphere/findable-ui/lib/contracts/cc/icons/ErrorIcon/errorIcon";
 import { InProgressIcon } from "@databiosphere/findable-ui/lib/contracts/cc/icons/InProgressIcon/inProgressIcon";
 import { SuccessIcon } from "@databiosphere/findable-ui/lib/contracts/cc/icons/SuccessIcon/successIcon";
-import { type ChipProps, type SvgIconProps } from "@mui/material";
+import { type SvgIconProps } from "@mui/material";
 import { type ComponentType } from "react";
+import { type IconBadgeVariant } from "./types";
 
-export const BADGE_COLOR: Record<BadgeVariant, ChipProps["color"]> = {
-  [BADGE_VARIANT.CAUTION]: "caution",
-  [BADGE_VARIANT.DEFAULT]: "default",
-  [BADGE_VARIANT.ERROR]: "error",
-  [BADGE_VARIANT.SUCCESS]: "success",
-};
-
-// Badge icon per variant; the icon inherits the chip's colour (currentColor).
-// The neutral "default" badge (nothing validated yet) carries no icon.
-export const BADGE_ICON: Record<
-  BadgeVariant,
-  ComponentType<SvgIconProps> | null
-> = {
-  [BADGE_VARIANT.CAUTION]: InProgressIcon,
-  [BADGE_VARIANT.DEFAULT]: null,
-  [BADGE_VARIANT.ERROR]: ErrorIcon,
-  [BADGE_VARIANT.SUCCESS]: SuccessIcon,
+// Badge status per variant. The neutral "default" badge (nothing validated yet)
+// has no status: it is a grey `StatusChip`, with no icon.
+export const BADGE_STATUS: Record<IconBadgeVariant, IconStatus> = {
+  [BADGE_VARIANT.CAUTION]: ICON_STATUS_CHIP_PROPS.STATUS.IN_PROGRESS,
+  [BADGE_VARIANT.ERROR]: ICON_STATUS_CHIP_PROPS.STATUS.BLOCKED,
+  [BADGE_VARIANT.SUCCESS]: ICON_STATUS_CHIP_PROPS.STATUS.DONE,
 };
 
 // Rollup icon + colour shown on a section heading. `color` is a theme palette
