@@ -99,7 +99,7 @@
     "eslint-plugin-react-hooks": "^7",
     "eslint-plugin-sonarjs": "^4.2.3",
     "eslint-plugin-sort-destructure-keys": "^3",
-    "husky": "^8.0.3",
+    "husky": "^9.1.7",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "node-mocks-http": "1.17.2",
