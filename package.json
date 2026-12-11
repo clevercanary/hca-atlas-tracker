@@ -39,7 +39,7 @@
     "@tanstack/react-table": "^8",
     "@tanstack/react-virtual": "^3",
     "copy-to-clipboard": "^3",
-    "date-fns": "^3.6.0",
+    "date-fns": "^4.4.0",
     "dequal": "^2.0.3",
     "googleapis": "^146.0.0",
     "gray-matter": "^4",
