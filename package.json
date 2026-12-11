@@ -91,7 +91,7 @@
     "aws-sdk-client-mock": "^4.1.0",
     "babel-loader": "^8.2.5",
     "eslint": "^9",
-    "eslint-config-next": "^16.4.5",
+    "eslint-config-next": "^16.5.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jsdoc": "^63",
     "eslint-plugin-perfectionist": "^4",
