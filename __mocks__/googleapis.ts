@@ -42,5 +42,9 @@ export const google = {
 };
 
 function makeTestGaxiosError(status: number): GaxiosError {
-  return new GaxiosError("", {}, { status } as GaxiosResponse);
+  return new GaxiosError(
+    "",
+    {} as GaxiosResponse["config"],
+    { status } as GaxiosResponse,
+  );
 }
