@@ -2,7 +2,7 @@
 # docker run -p 3000:3000 tracker-node
 
 # Base stage
-FROM --platform=linux/amd64 node:22.13.0 AS base
+FROM --platform=linux/amd64 node:22.24.0 AS base
 
 # Deps stage
 FROM base AS deps
