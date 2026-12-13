@@ -1,9 +1,9 @@
 import { STACK_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/stack";
 import { TYPOGRAPHY_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/typography";
-import { Stack, Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 import { type JSX } from "react";
 import { ROW_VARIANT_CONFIG } from "./constants";
-import { StyledStack } from "./metricRow.styles";
+import { StyledStack, StyledValueStack } from "./metricRow.styles";
 import { type Props } from "./types";
 
 export const MetricRow = ({ row }: Props): JSX.Element => {
@@ -16,8 +16,7 @@ export const MetricRow = ({ row }: Props): JSX.Element => {
       >
         {row.label}
       </Typography>
-      <Stack
-        alignItems={STACK_PROPS.ALIGN_ITEMS.CENTER}
+      <StyledValueStack
         direction={STACK_PROPS.DIRECTION.ROW}
         spacing={1}
         useFlexGap
@@ -29,7 +28,7 @@ export const MetricRow = ({ row }: Props): JSX.Element => {
         >
           {row.value}
         </Typography>
-      </Stack>
+      </StyledValueStack>
     </StyledStack>
   );
 };

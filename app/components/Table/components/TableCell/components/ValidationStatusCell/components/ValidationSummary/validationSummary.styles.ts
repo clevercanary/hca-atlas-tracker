@@ -8,3 +8,7 @@ export const StyledStack = styled(Stack)`
     text-underline-position: from-font;
   }
 `;
+
+export const StyledInnerStack = styled(Stack)`
+  align-items: center;
+`;

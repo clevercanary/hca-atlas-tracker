@@ -41,7 +41,13 @@ export const Breadcrumbs = ({
             {text}
           </MLink>
         ) : (
-          <MTypography key={b} maxWidth={180} noWrap>
+          <MTypography
+            key={b}
+            noWrap
+            sx={{
+              maxWidth: 180,
+            }}
+          >
             {text}
           </MTypography>
         ),
