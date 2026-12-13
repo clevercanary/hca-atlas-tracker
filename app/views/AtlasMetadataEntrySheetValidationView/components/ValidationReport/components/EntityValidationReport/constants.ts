@@ -1,5 +1,5 @@
 import { type EntityType } from "@/app/views/AtlasMetadataEntrySheetValidationView/components/ValidationReport/entities";
-import { type GridProps } from "@mui/material";
+import { type StackProps } from "@mui/material";
 
 export const ENTITY_NAME: Record<EntityType | "entrySheet", string> = {
   dataset: "Datasets",
@@ -8,8 +8,7 @@ export const ENTITY_NAME: Record<EntityType | "entrySheet", string> = {
   sample: "Samples",
 };
 
-export const GRID_PROPS: GridProps = {
-  container: true,
-  direction: "column",
-  gap: 2,
+export const STACK_PROPS: StackProps = {
+  spacing: 2,
+  useFlexGap: true,
 };

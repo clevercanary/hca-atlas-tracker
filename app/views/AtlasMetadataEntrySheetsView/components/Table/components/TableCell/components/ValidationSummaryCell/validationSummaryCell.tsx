@@ -1,6 +1,6 @@
 import { ROUTE } from "@/app/routes/constants";
 import { type MetadataEntrySheet } from "@/app/views/AtlasMetadataEntrySheetsView/entities";
-import { Grid, Link as MLink } from "@mui/material";
+import { Link as MLink, Stack } from "@mui/material";
 import { type CellContext } from "@tanstack/react-table";
 import Link from "next/link";
 import { type JSX } from "react";
@@ -16,7 +16,7 @@ export const ValidationSummaryCell = ({
 >): JSX.Element | null => {
   const { atlasId, entrySheetValidationId, errorCount } = getValue();
   return (
-    <Grid container direction="column" gap={1}>
+    <Stack spacing={1} useFlexGap>
       <MetadataEntryIconStatusChip
         label={getErrorCountLabel(errorCount)}
         status={getErrorCountStatus(errorCount)}
@@ -32,6 +32,6 @@ export const ValidationSummaryCell = ({
           View Report
         </MLink>
       )}
-    </Grid>
+    </Stack>
   );
 };

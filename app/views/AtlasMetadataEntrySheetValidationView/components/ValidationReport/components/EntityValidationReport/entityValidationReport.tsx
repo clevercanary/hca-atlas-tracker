@@ -16,11 +16,11 @@ import { useConfig } from "@databiosphere/findable-ui/lib/hooks/useConfig";
 import { TYPOGRAPHY_PROPS } from "@databiosphere/findable-ui/lib/styles/common/mui/typography";
 import { Button, Divider, Typography } from "@mui/material";
 import { Fragment, type JSX, useMemo, useState } from "react";
-import { ENTITY_NAME, GRID_PROPS } from "./constants";
+import { ENTITY_NAME, STACK_PROPS } from "./constants";
 import { type Props } from "./entities";
 import {
   StyledFluidPaper,
-  StyledGrid,
+  StyledStack,
   StyledTypography,
 } from "./entityValidationReport.styles";
 import { getEntityReportCount } from "./utils";
@@ -48,7 +48,7 @@ export const EntityValidationReport = ({
       >
         {ENTITY_NAME[entityType]} ({entityCount})
       </StyledTypography>
-      <StyledGrid {...GRID_PROPS}>
+      <StyledStack {...STACK_PROPS}>
         {[...columnValidationReports.entries()].map(
           ([column, validationReports], j) => {
             const isExpanded = expanded[column];
@@ -110,7 +110,7 @@ export const EntityValidationReport = ({
             );
           },
         )}
-      </StyledGrid>
+      </StyledStack>
     </StyledFluidPaper>
   );
 };

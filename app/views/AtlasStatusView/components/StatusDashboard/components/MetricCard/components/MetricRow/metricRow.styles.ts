@@ -26,3 +26,7 @@ export const StyledStack = styled(Stack, {
       width: calc(100% + 16px);
     `}
 `;
+
+export const StyledValueStack = styled(Stack)`
+  align-items: center;
+`;

@@ -18,7 +18,7 @@ export const EditSelection = ({ rows, table }: Props): JSX.Element => {
   const { atlasId } = pathParameter || {};
 
   return (
-    <Stack direction="row" gap={2} useFlexGap>
+    <Stack direction="row" spacing={2} useFlexGap>
       {!archived && (
         <DropdownMenu>
           {({ closeMenu }): JSX.Element[] => [

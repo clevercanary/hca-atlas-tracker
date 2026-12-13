@@ -27,7 +27,7 @@ export const FormControl = styled(MFormControl, {
     &.MuiInputBase-adornedEnd {
       padding: 0 12px;
 
-      .MuiInputBase-inputAdornedEnd {
+      .MuiInputBase-input {
         padding: 10px 8px 10px 0;
       }
 

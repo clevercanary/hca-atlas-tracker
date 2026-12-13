@@ -18,7 +18,7 @@ import { ValidatorIcon } from "./components/ValidatorIcon/validatorIcon";
 import { INNER_STACK_PROPS, STACK_PROPS } from "./constants";
 import { type Props } from "./entities";
 import { getValidatorCountLabel, getValidators } from "./utils";
-import { StyledStack } from "./validationSummary.styles";
+import { StyledInnerStack, StyledStack } from "./validationSummary.styles";
 
 export const ValidationSummary = ({
   atlasId,
@@ -58,7 +58,7 @@ export const ValidationSummary = ({
             placement="right"
             title={renderTooltipTitle(key as FileValidatorName, value)}
           >
-            <Stack {...INNER_STACK_PROPS}>
+            <StyledInnerStack {...INNER_STACK_PROPS}>
               <ValidatorIcon status={value} />
               <Link
                 as={url}
@@ -68,7 +68,7 @@ export const ValidationSummary = ({
               >
                 {FILE_VALIDATOR_NAME_LABEL[key as FileValidatorName]}
               </Link>
-            </Stack>
+            </StyledInnerStack>
           </Tooltip>
         );
       })}

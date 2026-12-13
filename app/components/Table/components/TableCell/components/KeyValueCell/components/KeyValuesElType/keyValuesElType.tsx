@@ -1,8 +1,6 @@
-import { Grid, type GridProps } from "@mui/material";
+import { Stack, type StackProps } from "@mui/material";
 import { type JSX } from "react";
 
-export const KeyValuesElType = ({
-  ...props /* MuiGridProps */
-}: GridProps): JSX.Element => {
-  return <Grid {...props} container direction="column" gap={1} />;
+export const KeyValuesElType = (props: StackProps): JSX.Element => {
+  return <Stack {...props} spacing={1} useFlexGap />;
 };

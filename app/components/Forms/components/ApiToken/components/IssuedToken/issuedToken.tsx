@@ -6,6 +6,7 @@ import { BUTTON_PRESETS } from "@databiosphere/findable-ui/lib/contracts/mui/But
 import { Alert, Button, Stack, TextField } from "@mui/material";
 import copy from "copy-to-clipboard";
 import { type JSX, useCallback, useEffect, useState } from "react";
+import { StyledStack } from "./issuedToken.styles";
 
 /**
  * How long the copy button says "Copied" after a copy, in milliseconds.
@@ -34,8 +35,8 @@ export const IssuedToken = ({
   const expiresDateTime = formatISOToUTCDateTime(expires);
 
   return (
-    <Stack gap={2} useFlexGap>
-      <Stack direction="row" gap={1} alignItems="flex-start" useFlexGap>
+    <Stack spacing={2} useFlexGap>
+      <StyledStack direction="row" spacing={1} useFlexGap>
         <TextField
           fullWidth
           multiline
@@ -51,7 +52,7 @@ export const IssuedToken = ({
         >
           {copied ? "Copied" : "Copy"}
         </Button>
-      </Stack>
+      </StyledStack>
       <div>Expires {expiresDateTime?.join(" ") ?? expires}</div>
       <Alert {...ALERT_PROPS.STANDARD_WARNING}>
         Copy this token now: it won&apos;t be shown again. To revoke it before
