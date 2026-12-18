@@ -53,7 +53,7 @@
     "react": "^19",
     "react-dom": "^19",
     "react-gtm-module": "^2",
-    "react-hook-form": "^7.51.2",
+    "react-hook-form": "^7.92.0",
     "react-idle-timer": "^5",
     "react-window": "^1",
     "rehype-raw": "^7",
