@@ -103,7 +103,7 @@
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "node-mocks-http": "1.17.2",
-    "node-pg-migrate": "^6.2.2",
+    "node-pg-migrate": "^9.0.1",
     "prettier": "3.8.4",
     "prettier-plugin-organize-imports": "^4.3.0",
     "ts-node": "^10.9.2",
