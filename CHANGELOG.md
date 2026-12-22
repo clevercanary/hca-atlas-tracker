@@ -1,5 +1,33 @@
 # Changelog
 
+## [1.84.1](https://github.com/clevercanary/hca-atlas-tracker/compare/v1.84.0...v1.84.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* draw the validation summary and status dashboard chips with `IconStatusChip` ([#1811](https://github.com/clevercanary/hca-atlas-tracker/issues/1811)) ([#1814](https://github.com/clevercanary/hca-atlas-tracker/issues/1814)) ([b99cc99](https://github.com/clevercanary/hca-atlas-tracker/commit/b99cc99995c5fe33ccad6722d94933b489cc5332))
+
+
+### Chores
+
+* **deps-dev:** bump semver from 6.3.1 to 6.3.2 ([#1824](https://github.com/clevercanary/hca-atlas-tracker/issues/1824)) ([c645b38](https://github.com/clevercanary/hca-atlas-tracker/commit/c645b38863e2695ea9bbfe720b61b2dafaaf8889))
+* **deps:** bump dompurify from 3.4.17 to 3.5.1 ([#1797](https://github.com/clevercanary/hca-atlas-tracker/issues/1797)) ([900894c](https://github.com/clevercanary/hca-atlas-tracker/commit/900894cae936eef717549b0b9cfc526dca161599))
+* **deps:** bump googleapis from 146.0.0 to 191.0.0 ([#1757](https://github.com/clevercanary/hca-atlas-tracker/issues/1757)) ([0452413](https://github.com/clevercanary/hca-atlas-tracker/commit/04524132125a2a77da9875bfc0363320b2b49912))
+* override `glob` to 14 to clear GHSA-qxr8-q827-836c and GHSA-c6wh-w8c3-cv3g ([#1778](https://github.com/clevercanary/hca-atlas-tracker/issues/1778)) ([#1825](https://github.com/clevercanary/hca-atlas-tracker/issues/1825)) ([7d4c441](https://github.com/clevercanary/hca-atlas-tracker/commit/7d4c441b6922e58c63e5180c8c144cc81f03f86a))
+* override `glob` to 14 to clear two advisories ([#1778](https://github.com/clevercanary/hca-atlas-tracker/issues/1778)) ([7d4c441](https://github.com/clevercanary/hca-atlas-tracker/commit/7d4c441b6922e58c63e5180c8c144cc81f03f86a))
+* update Node from 22.13.0 to 22.24.0 ([#1818](https://github.com/clevercanary/hca-atlas-tracker/issues/1818)) ([0ce6067](https://github.com/clevercanary/hca-atlas-tracker/commit/0ce6067fc45e874eecba0553dc2fd670bfd151b7))
+* upgrade findable-ui to v65 and MUI to v9 ([#1821](https://github.com/clevercanary/hca-atlas-tracker/issues/1821)) ([#1823](https://github.com/clevercanary/hca-atlas-tracker/issues/1823)) ([a2fc750](https://github.com/clevercanary/hca-atlas-tracker/commit/a2fc750e7efeb57cf8f2af6d31108e06d0921ee9))
+
+
+### Tests
+
+* cover `dompurify` and `googleapis` uses, and fix the `googleapis` mock types ([#1813](https://github.com/clevercanary/hca-atlas-tracker/issues/1813)) ([#1819](https://github.com/clevercanary/hca-atlas-tracker/issues/1819)) ([5eb2a66](https://github.com/clevercanary/hca-atlas-tracker/commit/5eb2a66446a178bf3f87585a8eb5f881d4bc8e39))
+
+
+### Build System
+
+* update Node from 22.13.0 to 22.24.0 ([#1818](https://github.com/clevercanary/hca-atlas-tracker/issues/1818)) ([#1820](https://github.com/clevercanary/hca-atlas-tracker/issues/1820)) ([0ce6067](https://github.com/clevercanary/hca-atlas-tracker/commit/0ce6067fc45e874eecba0553dc2fd670bfd151b7))
+
 ## [1.84.0](https://github.com/clevercanary/hca-atlas-tracker/compare/v1.83.0...v1.84.0) (2026-12-05)
 
 
