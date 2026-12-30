@@ -9,17 +9,28 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 name: release-please
 
 jobs:
   release-please:
     runs-on: ubuntu-latest
+    # The App gives its token only to a job in this environment, so a job that
+    # runs code from a package registry must not name it.
+    environment: release-bot
+    permissions:
+      id-token: write # to get the App's token; no key is stored
     steps:
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app-token
+        with:
+          client-id: Iv23liYkrEq38t8AmYSh # clevercanary-release-bot; not a secret
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         id: release
         with:
           config-file: release-please-config.json
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
