@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.84.2](https://github.com/clevercanary/hca-atlas-tracker/compare/v1.84.1...v1.84.2) (2026-12-30)
+
+
+### Continuous Integration
+
+* run release-please on the org GitHub App's token, so CI runs on release pull requests ([#1634](https://github.com/clevercanary/hca-atlas-tracker/issues/1634)) ([#1829](https://github.com/clevercanary/hca-atlas-tracker/issues/1829)) ([1764285](https://github.com/clevercanary/hca-atlas-tracker/commit/1764285b20028595b9b732add6ccd761ce2b64fd))
+
 ## [1.84.1](https://github.com/clevercanary/hca-atlas-tracker/compare/v1.84.0...v1.84.1) (2026-12-19)
 
 
