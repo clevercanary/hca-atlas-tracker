@@ -43,7 +43,7 @@
     "dequal": "^2.0.3",
     "googleapis": "^191.0.0",
     "gray-matter": "^4",
-    "hca-metadata-schema": "^0.3.2",
+    "hca-metadata-schema": "^0.5.2",
     "isomorphic-dompurify": "^2",
     "ky": "^1",
     "next": "^16.4.5",
