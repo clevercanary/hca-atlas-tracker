@@ -45,7 +45,7 @@
     "gray-matter": "^4",
     "hca-metadata-schema": "^0.3.2",
     "isomorphic-dompurify": "^2",
-    "ky": "^1",
+    "ky": "^2",
     "next": "^16.4.5",
     "next-auth": "^4",
     "next-mdx-remote": "^6",
